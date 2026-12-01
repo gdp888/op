@@ -30,7 +30,7 @@ const pageSchema = {
     {
       "@type": "WebApplication",
       "name": "OPN Chat",
-      "url": getAbsoluteLocaleUrl(lang),
+      "url": getAbsoluteLocaleUrl(lang, 'whatsapp'),
       "description": t('meta.description'),
       "applicationCategory": "CommunicationApplication",
       "operatingSystem": "Any",
@@ -72,7 +72,7 @@ const pageSchema = {
           "@type": "ListItem",
           "position": 2,
           "name": "WhatsApp",
-          "item": getAbsoluteLocaleUrl(lang)
+          "item": getAbsoluteLocaleUrl(lang, 'whatsapp')
         }
       ]
     }
@@ -85,10 +85,10 @@ const pageSchema = {
   <SEOHead
   lang={lang}
   description={t('meta.description')}
-  canonicalUrl={getAbsoluteLocaleUrl(lang)}
+  canonicalUrl={getAbsoluteLocaleUrl(lang, 'whatsapp')}
   ogTitle={t('meta.og.title')}
   ogDescription={t('meta.og.description')}
-  ogUrl={getAbsoluteLocaleUrl(lang)}
+  ogUrl={getAbsoluteLocaleUrl(lang, 'whatsapp')}
   schema={pageSchema}
   extraMeta={`<meta name="keywords" content="${t('meta.keywords')}" /><link rel="dns-prefetch" href="https://wa.me" /><link rel="preconnect" href="https://wa.me" crossorigin /><meta name="twitter:card" content="summary" /><meta name="twitter:title" content="${t('meta.twitter.title')}" /><meta name="twitter:description" content="${t('meta.twitter.description')}" />`}
 />

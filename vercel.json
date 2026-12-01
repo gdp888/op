@@ -1,0 +1,21 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/converter", "destination": "/unit-converter/", "permanent": true },
+    { "source": "/converter/", "destination": "/unit-converter/", "permanent": true },
+    { "source": "/ru/converter", "destination": "/ru/unit-converter/", "permanent": true },
+    { "source": "/ru/converter/", "destination": "/ru/unit-converter/", "permanent": true },
+    { "source": "/es/converter", "destination": "/es/unit-converter/", "permanent": true },
+    { "source": "/es/converter/", "destination": "/es/unit-converter/", "permanent": true },
+    { "source": "/pt/converter", "destination": "/pt/unit-converter/", "permanent": true },
+    { "source": "/pt/converter/", "destination": "/pt/unit-converter/", "permanent": true },
+    { "source": "/id/converter", "destination": "/id/unit-converter/", "permanent": true },
+    { "source": "/id/converter/", "destination": "/id/unit-converter/", "permanent": true },
+    { "source": "/de/converter", "destination": "/de/unit-converter/", "permanent": true },
+    { "source": "/de/converter/", "destination": "/de/unit-converter/", "permanent": true },
+    { "source": "/ar/converter", "destination": "/ar/unit-converter/", "permanent": true },
+    { "source": "/ar/converter/", "destination": "/ar/unit-converter/", "permanent": true },
+    { "source": "/sitemap_index.xml", "destination": "/sitemap-index.xml", "permanent": true }
+  ]
+}
