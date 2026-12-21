@@ -15,6 +15,14 @@ gets lost between sessions.
 | [SITE-MAP.md](./SITE-MAP.md) | Current inventory of all pages, tools, and languages |
 | [TIPS.md](./TIPS.md) | Dev tips, gotchas, and reusable patterns learned along the way |
 
+### Archive folders
+
+| Folder | Purpose |
+|--------|---------|
+| `research/` | Scraped competitor pages, library notes and other research material |
+| `screenshots/` | UI screenshots, before/after comparisons and bug captures |
+| `archive/` | Old session artifacts (uploaded files, tool output) kept for reference |
+
 ## How to use
 
 - **After each work session**: append a new entry to `CHANGELOG.md`
