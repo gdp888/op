@@ -4,6 +4,23 @@ All notable changes to opnchat.net, reverse-chronological (newest first).
 
 ---
 
+## 2026-12-01 — SEO: canonical on WhatsApp pages + legacy redirects
+
+### Fixed
+- **`/whatsapp/` canonical pointed at the homepage** — `PageContent.astro` passed `getAbsoluteLocaleUrl(lang)` to `canonicalUrl`/`ogUrl`. Yandex.Webmaster had removed `/whatsapp/` from the index with `NOT_CANONICAL → https://opnchat.net/`. Now uses `getAbsoluteLocaleUrl(lang, 'whatsapp')`; same fix in the WebApplication schema `url` and breadcrumb item 2. Applies to all 7 locales via `[lang]`.
+- **Legacy `/converter/` URLs** — added `vercel.json` with 301 redirects `/converter/` → `/unit-converter/` for all 7 locales.
+- **`/sitemap_index.xml`** — 301 → `/sitemap-index.xml` (old WP-style path still requested by crawlers).
+
+### Verified
+- `npm run build` — 322 pages, no errors.
+- `dist/whatsapp/index.html` → canonical `https://opnchat.net/whatsapp/`; `dist/ru/whatsapp/index.html` → `https://opnchat.net/ru/whatsapp/`; `/` and `/telegram/` unchanged.
+- All other 29 components already pass the slug — the bug was isolated to `PageContent.astro`.
+
+### Audit
+- Full traffic / search / mobile snapshot: `worklog/AUDIT-2026-12.md`.
+
+---
+
 ## 2026-08-23 — Pomodoro improvements + blog article + top banner removal
 
 ### Added
