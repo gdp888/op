@@ -14,6 +14,7 @@ gets lost between sessions.
 | [KNOWN-ISSUES.md](./KNOWN-ISSUES.md) | Bugs, tech debt, and things that need fixing |
 | [SITE-MAP.md](./SITE-MAP.md) | Current inventory of all pages, tools, and languages |
 | [TIPS.md](./TIPS.md) | Dev tips, gotchas, and reusable patterns learned along the way |
+| [AUDIT-2026-12.md](./AUDIT-2026-12.md) | Traffic, Yandex index and mobile audit snapshot (Dec 2026) |
 
 ## How to use
 

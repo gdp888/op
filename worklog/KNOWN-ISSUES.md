@@ -8,7 +8,37 @@ Bugs, tech debt, and things that need fixing. Updated as we discover them.
 **Where:** `/timezone/` and possibly other pages
 **Cause:** `.timeline-header` has `min-width: 480px`, `.tl-bar` has `flex: 0 0 480px` — forces horizontal scroll on screens < 480px.
 **Fix:** Add `overflow-x: auto` to `.timeline-wrapper` (already done) + reduce `min-width` to `360px` on `@media (max-width: 520px)`.
-**Status:** Partially fixed (timeline-wrapper has overflow-x: auto). Still overflows slightly on 320px.
+**Status:** NOT fixed in production. Re-checked 2026-12-01 at a 390px viewport: `/ru/timezone/` document width is 523px (clientWidth 523), i.e. the page still scrolls horizontally. The `overflow-x: auto` on `.timeline-wrapper` does not contain the `min-width`.
+
+### `/sitemap-0.xml` times out
+**Where:** `https://opnchat.net/sitemap-0.xml`
+**Cause:** Unknown. `/sitemap-index.xml` responds instantly (182 bytes); `sitemap-0.xml` returned 0 bytes on 3 × 60 s timeouts via curl (2026-12-01, repeated 2026-12-02). Normal HTML pages also time out intermittently from curl but load in a browser.
+**Fix:** Check Vercel deployment/edge logs. Could be build output size or an edge issue.
+**Status:** Open — crawlers may not be receiving the URL list.
+
+### Mobile: tool cards have no visible CTA
+**Where:** hub page (`/`, `/ru/` etc.) at ≤ 390px
+**Cause:** the "Открыть WhatsApp →" / "Open Telegram →" action link is hidden by a media query; only icon, title and description remain.
+**Fix:** Keep a visible action row at the bottom of the card on mobile, or make the whole card a link with clear affordance.
+**Status:** Open — the card looks non-clickable on phones.
+
+### Broken SVG path in console
+**Where:** `/ru/` (observed 2026-12-01)
+**Cause:** `Error: <path> attribute d: Expected number, "… 1.1 1.2 2.3 1.8s1.8.8 2.1.9c.3.…"` — a malformed `d` attribute, the icon does not render.
+**Fix:** Find the icon with the truncated path and restore it.
+**Status:** Open.
+
+### No custom events in analytics
+**Where:** Vercel Analytics / Umami
+**Issue:** "No custom events" — generating a link, copying it and downloading a QR are not measured. We cannot tell whether a tool works for a visitor.
+**Fix:** Add Umami custom events (`link-generate`, `copy`, `qr-download`) on the core tool action.
+**Status:** Open — blocks any product decision.
+
+### Legacy WordPress URLs still in Yandex index
+**Where:** `/news/зарплаты-в-дубае/`, `/apostil/*`, `/konsul/*`, `/service/translation/`, `/?p=1394`, `/?p=627`
+**Issue:** 11 URLs from a previous WordPress site (not present in this repo; domain registered 2026-07-18, Wayback has no snapshots) return 404 in Yandex's 345-URL list.
+**Fix:** Check "first discovered" dates in Webmaster; ideally answer 410. Vercel `redirects` only allows 3xx — 410 needs the legacy `routes` block.
+**Status:** Open — low impact (3% of URLs), 404 is already correct.
 
 ### `/scheduler/` page is non-functional
 **Where:** `/scheduler/` (WhatsApp Scheduler)

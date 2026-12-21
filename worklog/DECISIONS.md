@@ -81,3 +81,11 @@ document.addEventListener('click', (e) => {
 **Decision:** Write long-form blog articles (~2000 words) for each major tool, with multiple CTA links to the tool page. Articles are translated to all 7 languages.
 **Rationale:** Google indexes blog content. Users searching for "how to merge PDF" or "pomodoro technique" find the article, then click through to the tool. This is more effective than relying on tool-page SEO alone.
 **Pattern:** Each article entry in `blogRelated.ts` maps to `toolPage` + `toolNameKey`, which renders a "Try the Tool" CTA card at the bottom of the article automatically.
+
+---
+
+## D9: Canonical URL must always be page-specific
+**Date:** 2026-12-01
+**Decision:** Every `SEOHead` call passes `(lang, '<slug>')`, never `getAbsoluteLocaleUrl(lang)` alone.
+**Rationale:** `PageContent.astro` used the bare locale URL, so all 7 `/whatsapp/` pages declared the homepage as their canonical. Yandex.Webmaster removed `/whatsapp/` from the index with status `NOT_CANONICAL → https://opnchat.net/`. It was the only component with the bug — the other 29 already pass the slug.
+**Check:** after `npm run build`, inspect `dist/**/index.html` for `rel="canonical"` — it must equal the page URL, not the locale root.
