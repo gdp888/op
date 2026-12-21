@@ -3,3 +3,17 @@ node_modules/
 dist/
 .astro/
 opnchat-fix/
+
+# local environment
+.env
+.env.*
+!.env.example
+
+# tool / session artifacts (kept out of the repo root)
+upload/
+tool-results/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log
