@@ -1,11 +1,12 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { useTranslations } from '../i18n/utils';
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations } from '../../i18n/utils';
 import { getRelativeLocaleUrl, getAbsoluteLocaleUrl } from 'astro:i18n';
-import { languages, type Lang } from '../i18n/ui';
-import SiteHeader from './SiteHeader.astro';
-import Breadcrumbs from './Breadcrumbs.astro';
-import SEOHead from './SEOHead.astro';
+import { languages, type Lang } from '../../i18n/ui';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SEOHead from '../../components/SEOHead.astro';
+import { localeMap } from '../../i18n/localeMap';
 
 export interface Props {
   lang: Lang;
@@ -16,10 +17,11 @@ const t = useTranslations(lang);
 
 // Schema.org — FAQ data
 const faqItems = [
-  { q: t('kt.seo.faq.q1'), a: t('kt.seo.faq.a1') },
-  { q: t('kt.seo.faq.q2'), a: t('kt.seo.faq.a2') },
-  { q: t('kt.seo.faq.q3'), a: t('kt.seo.faq.a3') },
-  { q: t('kt.seo.faq.q4'), a: t('kt.seo.faq.a4') },
+  { q: t('vb.seo.faq.q1'), a: t('vb.seo.faq.a1') },
+  { q: t('vb.seo.faq.q2'), a: t('vb.seo.faq.a2') },
+  { q: t('vb.seo.faq.q3'), a: t('vb.seo.faq.a3') },
+  { q: t('vb.seo.faq.q4'), a: t('vb.seo.faq.a4') },
+  { q: t('vb.seo.faq.q5'), a: t('vb.seo.faq.a5') },
 ];
 
 const pageSchema = {
@@ -27,18 +29,24 @@ const pageSchema = {
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "OPN Chat — KakaoTalk",
-      "url": getAbsoluteLocaleUrl(lang, 'kakaotalk'),
-      "description": t('kt.meta.description'),
+      "name": "OPN Chat — Viber",
+      "url": getAbsoluteLocaleUrl(lang, 'viber'),
+      "description": t('vb.meta.description'),
       "applicationCategory": "CommunicationApplication",
       "operatingSystem": "Any",
-      "browserRequirements": "Requires JavaScript. Requires KakaoTalk app installed.",
+      "browserRequirements": "Requires JavaScript. Requires Viber app installed.",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD"
       },
       "inLanguage": Object.keys(languages),
+      "featureList": [
+        t('vb.seo.why.feature1.title') + ': ' + t('vb.seo.why.feature1.desc'),
+        t('vb.seo.why.feature2.title') + ': ' + t('vb.seo.why.feature2.desc'),
+        t('vb.seo.why.feature3.title') + ': ' + t('vb.seo.why.feature3.desc'),
+        t('vb.seo.why.feature4.title') + ': ' + t('vb.seo.why.feature4.desc'),
+      ],
     },
     {
       "@type": "FAQPage",
@@ -63,8 +71,8 @@ const pageSchema = {
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "KakaoTalk",
-          "item": getAbsoluteLocaleUrl(lang, 'kakaotalk')
+          "name": "Viber",
+          "item": getAbsoluteLocaleUrl(lang, 'viber')
         }
       ]
     }
@@ -72,126 +80,77 @@ const pageSchema = {
 };
 ---
 
-<Layout title={t('kt.meta.title')} lang={lang} service="kakaotalk">
+<Layout title={t('vb.meta.title')} lang={lang} service="viber">
   <Fragment slot="meta">
   <SEOHead
-    lang={lang}
-    description={t('kt.meta.description')}
-    canonicalUrl={getAbsoluteLocaleUrl(lang, 'kakaotalk')}
-    ogTitle={t('kt.meta.og.title')}
-    ogDescription={t('kt.meta.og.description')}
-    ogUrl={getAbsoluteLocaleUrl(lang, 'kakaotalk')}
-    schema={pageSchema}
-    extraMeta={`<meta name="keywords" content="${t('kt.meta.keywords')}" /><meta name="twitter:card" content="summary" /><meta name="twitter:title" content="${t('kt.meta.twitter.title')}" /><meta name="twitter:description" content="${t('kt.meta.twitter.description')}" />`}
+  lang={lang}
+  description={t('vb.meta.description')}
+  canonicalUrl={getAbsoluteLocaleUrl(lang, 'viber')}
+  ogTitle={t('vb.meta.og.title')}
+  ogDescription={t('vb.meta.og.description')}
+  ogUrl={getAbsoluteLocaleUrl(lang, 'viber')}
+  schema={pageSchema}
+  extraMeta={`<meta name="keywords" content="${t('vb.meta.keywords')}" /><meta name="twitter:card" content="summary" /><meta name="twitter:title" content="${t('vb.meta.twitter.title')}" /><meta name="twitter:description" content="${t('vb.meta.twitter.description')}" />`}
 />
 </Fragment>
 
   <div class="container">
-    <SiteHeader lang={lang} path="kakaotalk" activeTool="kakaotalk" />
+    <SiteHeader lang={lang} path="viber" activeTool="viber" />
 
-    <Breadcrumbs lang={lang} items={[{ label: t('bc.home'), href: getRelativeLocaleUrl(lang) }, { label: t('bc.kakaotalk') }]} />
+    <Breadcrumbs lang={lang} items={[{ label: t('bc.home'), href: getRelativeLocaleUrl(lang) }, { label: t('bc.viber') }]} />
 
     <!-- Hero -->
     <div class="hero">
-      <div class="kakao-logo">
-        <svg viewBox="0 0 24 24" fill="#FEE500" width="48" height="48">
-          <circle cx="12" cy="12" r="10"/>
-        </svg>
-      </div>
-      <h1 class="title">{t('kt.header.description')}</h1>
+      <h1 class="title">{t('vb.header.description')}</h1>
     </div>
 
-    <!-- KakaoTalk Required Hint -->
-    <div class="kakao-hint" id="kakao-hint">
+    <!-- Viber Required Hint — adapts to desktop/mobile -->
+    <div class="viber-hint" id="viber-hint">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hint-icon">
         <circle cx="12" cy="12" r="10"/>
         <line x1="12" y1="16" x2="12" y2="12"/>
         <line x1="12" y1="8" x2="12.01" y2="8"/>
       </svg>
-      <span>{t('kt.hint.required')}</span>
-    </div>
-
-    <!-- Contact Type Toggle -->
-    <div class="contact-type-toggle">
-      <button type="button" class="contact-tab active" data-type="phone">📱 {lang === 'ru' ? 'Телефон' : 'Phone'}</button>
-      <button type="button" class="contact-tab" data-type="id">🆔 KakaoTalk ID</button>
+      <div class="hint-content">
+        <span id="viber-hint-text">{t('vb.hint.required')}</span>
+        <a href="https://www.viber.com/download/" target="_blank" rel="noopener noreferrer" class="viber-download-link" id="viber-download-link" style="display:none;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="download-icon">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          {t('vb.hint.download')}
+        </a>
+      </div>
     </div>
 
     <!-- Form -->
-    <form id="kakao-form" class="form">
-      <!-- Phone Input Section -->
-      <div id="phone-section" class="input-section">
-        <div class="input-group">
-          <label for="phone" class="label">{t('kt.form.label.phone')}</label>
-          <div class="phone-input-group">
-            <span class="phone-prefix">+</span>
-            <input
-              type="tel"
-              id="phone"
-              class="phone-input"
-              placeholder={t('kt.form.placeholder.phone')}
-              autocomplete="tel"
-            />
-          </div>
-          <span class="hint">{t('kt.form.hint.phone')}</span>
+    <form id="viber-form" class="form">
+      <div class="input-group">
+        <label for="phone" class="label">{t('vb.form.label.phone')}</label>
+        <div class="phone-input-group">
+          <span class="phone-prefix">+</span>
+          <input
+            type="tel"
+            id="phone"
+            class="phone-input"
+            placeholder={t('vb.form.placeholder.phone')}
+            autocomplete="tel"
+            required
+          />
         </div>
+        <span class="hint">{t('vb.form.hint')}</span>
+        <span id="error-msg" class="error-msg" role="alert"></span>
       </div>
 
-      <!-- KakaoTalk ID Input Section -->
-      <div id="id-section" class="input-section" style="display:none;">
-        <div class="input-group">
-          <label for="kakao-id" class="label">{t('kt.form.label.id')}</label>
-          <div class="id-input-group">
-            <span class="id-prefix">@</span>
-            <input
-              type="text"
-              id="kakao-id"
-              class="id-input"
-              placeholder={t('kt.form.placeholder.id')}
-              autocomplete="off"
-            />
-          </div>
-          <span class="hint">{t('kt.form.hint.id')}</span>
-        </div>
-      </div>
-
-      <span id="error-msg" class="error-msg" role="alert"></span>
-
-      <!-- Message Section -->
-      <details class="message-details">
-        <summary class="message-toggle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="toggle-icon">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
-          {t('kt.form.addMessage')}
-          <span class="optional">{t('kt.form.label.optional')}</span>
-        </summary>
-        <div class="message-body">
-          <textarea
-            id="message"
-            class="message-input"
-            placeholder={t('kt.form.placeholder.message')}
-            rows="3"
-            maxlength="5000"
-          ></textarea>
-          <div class="char-counter">
-            <span id="char-count">0</span>/5000
-            <div class="char-bar" id="char-bar">
-              <div class="char-bar-fill" id="char-bar-fill"></div>
-            </div>
-          </div>
-        </div>
-      </details>
-
-      <!-- Action Buttons -->
       <div class="form-actions">
         <button type="submit" class="submit-btn" id="submit-btn">
           <svg viewBox="0 0 24 24" fill="currentColor" class="btn-icon">
             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
           </svg>
-          {t('kt.form.submit')}
+          {t('vb.form.submit')}
         </button>
-        <button type="button" class="copy-link-btn" id="copy-link-btn" aria-label="Copy link">
+        <button type="button" class="copy-link-btn" id="copy-link-btn" aria-label="Copy chat link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="copy-link-icon">
             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
@@ -199,29 +158,65 @@ const pageSchema = {
           <span id="copy-link-text">{lang === 'ru' ? 'Ссылка' : 'Link'}</span>
         </button>
       </div>
-    </form>
 
-    <!-- QR Code Generator Section -->
-    <div id="qr-section" class="qr-section">
-      <details class="qr-details">
-        <summary class="qr-toggle">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="qr-icon">
-            <rect x="3" y="3" width="7" height="7"/>
-            <rect x="14" y="3" width="7" height="7"/>
-            <rect x="14" y="14" width="7" height="7"/>
-            <rect x="3" y="14" width="7" height="7"/>
+      <details class="message-details">
+        <summary class="message-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="toggle-icon">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
           </svg>
-          {lang === 'ru' ? '📱 QR-код для добавления друга' : '📱 QR Code for Adding Friend'}
+          {t('vb.form.addMessage')}
+          <span class="optional">{t('vb.form.label.optional')}</span>
         </summary>
-        <div class="qr-body">
-          <p class="qr-description">{lang === 'ru' ? 'Генерируйте QR-код для вашего KakaoTalk ID или номера телефона. Другой пользователь может отсканировать его и добавить вас!' : 'Generate QR code for your KakaoTalk ID or phone number. Others can scan it to add you!'}</p>
-          <div class="qr-input-group">
-            <input type="text" id="qr-value-input" class="qr-input" placeholder={lang === 'ru' ? 'Введите KakaoTalk ID или номер...' : 'Enter KakaoTalk ID or number...'} />
-            <button type="button" id="generate-qr-btn" class="generate-qr-btn">{lang === 'ru' ? 'Создать QR' : 'Generate QR'}</button>
+        <div class="message-body">
+          <textarea
+            id="message"
+            class="message-input"
+            placeholder={t('vb.form.placeholder.message')}
+            rows="3"
+            maxlength="7000"
+          ></textarea>
+          <div class="char-counter">
+            <span id="char-count">0</span>/7000
+            <div class="char-bar" id="char-bar">
+              <div class="char-bar-fill" id="char-bar-fill"></div>
+            </div>
           </div>
-          <div id="qr-code-container" class="qr-code-container"></div>
         </div>
       </details>
+    </form>
+
+    <!-- QR Code Section -->
+    <div class="qr-section" id="viber-qr-section">
+      <h3 class="qr-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="qr-icon">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/>
+          <rect x="18" y="14" width="3" height="3"/><rect x="14" y="18" width="3" height="3"/>
+          <rect x="18" y="18" width="3" height="3"/>
+        </svg>
+        {lang === 'ru' ? 'QR-код Viber' : lang === 'es' ? 'Código QR de Viber' : lang === 'pt' ? 'Código QR Viber' : lang === 'de' ? 'Viber QR-Code' : lang === 'id' ? 'Kode QR Viber' : lang === 'ar' ? 'رمز QR لـ Viber' : 'Viber QR Code'}
+      </h3>
+      <p class="qr-subtitle">{lang === 'ru' ? 'Сканируйте для быстрого начала чата в Viber' : lang === 'es' ? 'Escanea para chatear rápidamente en Viber' : lang === 'pt' ? 'Escaneie para um chat rápido no Viber' : lang === 'de' ? 'Scannen Sie für einen schnellen Chat in Viber' : lang === 'id' ? 'Pindai untuk chat cepat di Viber' : lang === 'ar' ? 'امسح سريعاً للدردشة في Viber' : 'Scan to start a quick chat on Viber'}</p>
+      
+      <div id="viber-qr-canvas" class="qr-canvas"></div>
+      
+      <div class="qr-actions" id="viber-qr-actions" style="display:none;">
+        <button type="button" id="viber-download-qr" class="download-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          {lang === 'ru' ? 'Скачать PNG' : lang === 'es' ? 'Descargar PNG' : lang === 'pt' ? 'Baixar PNG' : lang === 'de' ? 'PNG herunterladen' : lang === 'id' ? 'Unduh PNG' : lang === 'ar' ? 'تحميل PNG' : 'Download PNG'}
+        </button>
+        <button type="button" id="viber-print-qr" class="print-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+            <polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          {lang === 'ru' ? 'Печать' : lang === 'es' ? 'Imprimir' : lang === 'pt' ? 'Imprimir' : lang === 'de' ? 'Drucken' : lang === 'id' ? 'Cetak' : lang === 'ar' ? 'طباعة' : 'Print'}
+        </button>
+      </div>
     </div>
 
     <!-- Favorites Section -->
@@ -242,7 +237,6 @@ const pageSchema = {
         </button>
       </div>
       <ul id="favorites-list" class="favorites-list"></ul>
-      
       <!-- Add Favorite Modal -->
       <div id="fav-modal-overlay" class="fav-modal-overlay" style="display:none;">
         <div class="fav-modal">
@@ -254,7 +248,7 @@ const pageSchema = {
           </div>
           <div class="fav-modal-body">
             <input type="text" id="fav-name-input" class="fav-input" placeholder={lang === 'ru' ? 'Имя контакта' : 'Contact name'} />
-            <div class="fav-contact-display" id="fav-contact-display"></div>
+            <div class="fav-phone-display" id="fav-phone-display">+<span id="fav-phone-value"></span></div>
           </div>
           <div class="fav-modal-footer">
             <button type="button" id="cancel-fav-btn" class="modal-cancel-btn">{lang === 'ru' ? 'Отмена' : 'Cancel'}</button>
@@ -267,8 +261,8 @@ const pageSchema = {
     <!-- History -->
     <div id="history-section" class="history-section" style="display:none;">
       <div class="history-header">
-        <h3 class="history-title">{t('kt.history.title')}</h3>
-        <button type="button" id="clear-history" class="clear-btn" aria-label="Clear history">{t('kt.history.clear')}</button>
+        <h3 class="history-title">{t('vb.history.title')}</h3>
+        <button type="button" id="clear-history" class="clear-btn" aria-label="Clear history">{t('vb.history.clear')}</button>
       </div>
       <ul id="history-list" class="history-list"></ul>
     </div>
@@ -287,127 +281,125 @@ const pageSchema = {
           {lang === 'ru' ? '📝 Шаблоны сообщений' : '📝 Message Templates'}
         </summary>
         <div class="templates-body">
+          <!-- Template Categories Tabs -->
           <div class="template-tabs">
             <button type="button" class="template-tab active" data-category="greeting">👋 {lang === 'ru' ? 'Приветствия' : 'Greetings'}</button>
             <button type="button" class="template-tab" data-category="business">💼 {lang === 'ru' ? 'Бизнес' : 'Business'}</button>
             <button type="button" class="template-tab" data-category="personal">❤️ {lang === 'ru' ? 'Личные' : 'Personal'}</button>
-            <button type="button" class="template-tab" data-category="korean">🇰🇷 Korean</button>
+            <button type="button" class="template-tab" data-category="celebration">🎉 {lang === 'ru' ? 'Поздравления' : 'Celebrations'}</button>
           </div>
+          <!-- Templates Grid -->
           <div id="templates-grid" class="templates-grid"></div>
         </div>
       </details>
     </div>
 
-    <!-- Cross-link to other messengers -->
+    <!-- Cross-link: WhatsApp alternative -->
     <div class="cross-link-section">
       <a href={getRelativeLocaleUrl(lang, 'whatsapp')} class="cross-link-card">
-        <svg viewBox="0 0 24 24" fill="currentColor" class="cross-link-icon" style="color:#25D366">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="cross-link-icon">
           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
         </svg>
         <div>
-          <span class="cross-link-title">{lang === 'ru' ? 'Также доступно: WhatsApp' : 'Also available: WhatsApp'}</span>
-          <span class="cross-link-desc">{lang === 'ru' ? 'Работает через wa.me ссылки' : 'Works via wa.me links'}</span>
-        </div>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cross-link-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-      <a href={getRelativeLocaleUrl(lang, 'viber')} class="cross-link-card">
-        <svg viewBox="0 0 24 24" fill="currentColor" class="cross-link-icon" style="color:#7360F2">
-          <path d="M11.398.002C9.473.028 5.331.344 3.014 2.467 1.294 4.167.773 6.74.707 9.892.641 13.043.56 19.116 3.014 21.333c2.593 2.34 6.038 2.97 10.356 3.133l.107.001h.046l.107-.001c4.318-.163 7.763-.793 10.356-3.133 2.454-2.217 2.373-8.29 2.307-11.441-.066-3.152-.587-5.725-2.307-7.425C21.67.344 17.527.028 15.602.002L13.53 0h-.001l-2.131.002zm5.132 5.918c2.02 0 5.054.143 6.854 1.77 1.425 1.283 1.903 3.385 1.96 6.014.057 2.63.118 7.55-1.807 8.95-1.657 1.207-4.134 1.69-7.007 1.81l-.104.004-.104-.004c-2.873-.12-5.35-.603-7.007-1.81-1.925-1.4-1.866-6.32-1.807-8.95.057-2.629.535-4.731 1.96-6.014 1.8-1.627 4.834-1.77 6.854-1.77h1.512zM9.923 7.407c-2.668 0-4.84 2.172-4.84 4.84s2.172 4.84 4.84 4.84 4.84-2.172 4.84-4.84-2.172-4.84-4.84-4.84zm0 7.72c-1.59 0-2.88-1.29-2.88-2.88s1.29-2.88 2.88-2.88 2.88 1.29 2.88 2.88-1.29 2.88-2.88 2.88zm6.408-7.92c-.624 0-1.13.506-1.13 1.13s.506 1.13 1.13 1.13 1.13-.506 1.13-1.13-.506-1.13-1.13-1.13z"/>
-        </svg>
-        <div>
-          <span class="cross-link-title">{lang === 'ru' ? 'Также доступно: Viber' : 'Also available: Viber'}</span>
-          <span class="cross-link-desc">{lang === 'ru' ? 'Прямая ссылка viber://' : 'Direct viber:// link'}</span>
+          <span class="cross-link-title">{t('vb.crosslink.whatsapp.title')}</span>
+          <span class="cross-link-desc">{t('vb.crosslink.whatsapp.desc')}</span>
         </div>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="cross-link-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
     </div>
 
     <!-- SEO Content Section -->
-    <section class="seo-section" aria-label="About KakaoTalk Direct Chat">
+    <section class="seo-section" aria-label="About Viber Direct Chat">
 
       <article class="seo-block">
-        <h2 class="seo-heading">{t('kt.seo.what.heading')}</h2>
-        <p class="seo-text" set:html={t('kt.seo.what.text')} />
+        <h2 class="seo-heading">{t('vb.seo.what.heading')}</h2>
+        <p class="seo-text" set:html={t('vb.seo.what.text')} />
       </article>
 
       <article class="seo-block">
-        <h2 class="seo-heading">{t('kt.seo.without.heading')}</h2>
-        <p class="seo-text">{t('kt.seo.without.text')}</p>
+        <h2 class="seo-heading">{t('vb.seo.without.heading')}</h2>
+        <p class="seo-text">{t('vb.seo.without.text')}</p>
       </article>
 
       <article class="seo-block">
-        <h2 class="seo-heading">{t('kt.seo.how.heading')}</h2>
-        <p class="seo-text">{t('kt.seo.how.text')}</p>
+        <h2 class="seo-heading">{t('vb.seo.how.heading')}</h2>
+        <p class="seo-text">{t('vb.seo.how.text')}</p>
       </article>
 
       <article class="seo-block">
-        <h2 class="seo-heading">{t('kt.seo.why.heading')}</h2>
+        <h2 class="seo-heading">{t('vb.seo.why.heading')}</h2>
         <div class="seo-features">
           <div class="feature-item">
-            <span class="feature-icon">&#9733;</span>
+            <span class="feature-icon">&#9889;</span>
             <div>
-              <h3 class="feature-title">{t('kt.seo.why.feature1.title')}</h3>
-              <p class="feature-desc">{t('kt.seo.why.feature1.desc')}</p>
-            </div>
-          </div>
-          <div class="feature-item">
-            <span class="feature-icon">&#127760;</span>
-            <div>
-              <h3 class="feature-title">{t('kt.seo.why.feature2.title')}</h3>
-              <p class="feature-desc">{t('kt.seo.why.feature2.desc')}</p>
+              <h3 class="feature-title">{t('vb.seo.why.feature1.title')}</h3>
+              <p class="feature-desc">{t('vb.seo.why.feature1.desc')}</p>
             </div>
           </div>
           <div class="feature-item">
             <span class="feature-icon">&#128274;</span>
             <div>
-              <h3 class="feature-title">{t('kt.seo.why.feature3.title')}</h3>
-              <p class="feature-desc">{t('kt.seo.why.feature3.desc')}</p>
+              <h3 class="feature-title">{t('vb.seo.why.feature2.title')}</h3>
+              <p class="feature-desc">{t('vb.seo.why.feature2.desc')}</p>
             </div>
           </div>
           <div class="feature-item">
-            <span class="feature-icon">&#128172;</span>
+            <span class="feature-icon">&#127760;</span>
             <div>
-              <h3 class="feature-title">{t('kt.seo.why.feature4.title')}</h3>
-              <p class="feature-desc">{t('kt.seo.why.feature4.desc')}</p>
+              <h3 class="feature-title">{t('vb.seo.why.feature3.title')}</h3>
+              <p class="feature-desc">{t('vb.seo.why.feature3.desc')}</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">&#9993;</span>
+            <div>
+              <h3 class="feature-title">{t('vb.seo.why.feature4.title')}</h3>
+              <p class="feature-desc">{t('vb.seo.why.feature4.desc')}</p>
             </div>
           </div>
         </div>
       </article>
 
       <article class="seo-block">
-        <h2 class="seo-heading">{t('kt.seo.cases.heading')}</h2>
-        <p class="seo-text">{t('kt.seo.cases.text')}</p>
+        <h2 class="seo-heading">{t('vb.seo.cases.heading')}</h2>
+        <p class="seo-text">{t('vb.seo.cases.text')}</p>
       </article>
 
       <article class="seo-block">
-        <h2 class="seo-heading">{t('kt.seo.deep.heading')}</h2>
-        <p class="seo-text">{t('kt.seo.deep.text')}</p>
+        <h2 class="seo-heading">{t('vb.seo.deep.heading')}</h2>
+        <p class="seo-text">{t('vb.seo.deep.text')}</p>
       </article>
 
       <article class="seo-block">
-        <h2 class="seo-heading">{t('kt.seo.faq.heading')}</h2>
+        <h2 class="seo-heading">{t('vb.seo.faq.heading')}</h2>
         <div class="faq-list">
           <details class="faq-item">
-            <summary class="faq-question">{t('kt.seo.faq.q1')}</summary>
-            <p class="faq-answer">{t('kt.seo.faq.a1')}</p>
+            <summary class="faq-question">{t('vb.seo.faq.q1')}</summary>
+            <p class="faq-answer">{t('vb.seo.faq.a1')}</p>
           </details>
           <details class="faq-item">
-            <summary class="faq-question">{t('kt.seo.faq.q2')}</summary>
-            <p class="faq-answer">{t('kt.seo.faq.a2')}</p>
+            <summary class="faq-question">{t('vb.seo.faq.q2')}</summary>
+            <p class="faq-answer">{t('vb.seo.faq.a2')}</p>
           </details>
           <details class="faq-item">
-            <summary class="faq-question">{t('kt.seo.faq.q3')}</summary>
-            <p class="faq-answer">{t('kt.seo.faq.a3')}</p>
+            <summary class="faq-question">{t('vb.seo.faq.q3')}</summary>
+            <p class="faq-answer">{t('vb.seo.faq.a3')}</p>
           </details>
           <details class="faq-item">
-            <summary class="faq-question">{t('kt.seo.faq.q4')}</summary>
-            <p class="faq-answer">{t('kt.seo.faq.a4')}</p>
+            <summary class="faq-question">{t('vb.seo.faq.q4')}</summary>
+            <p class="faq-answer">{t('vb.seo.faq.a4')}</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-question">{t('vb.seo.faq.q5')}</summary>
+            <p class="faq-answer">{t('vb.seo.faq.a5')}</p>
           </details>
         </div>
       </article>
     </section>
-  </div>
+</div>
 </Layout>
+
+<script is:inline src="/js/easy.qrcode.min.js"></script>
 
 <style>
   .container {
@@ -430,28 +422,22 @@ const pageSchema = {
     gap: 0.5rem;
   }
 
-  .kakao-logo svg {
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
-  }
-
   .title {
-    font-size: 2rem;
+    font-size: 2.25rem;
     font-weight: 800;
     letter-spacing: -0.03em;
     color: var(--text-primary);
     line-height: 1.2;
   }
 
-
-
-  /* Kakao Hint */
-  .kakao-hint {
+  /* Viber hint banner */
+  .viber-hint {
     display: flex;
     align-items: flex-start;
     gap: 0.6rem;
     padding: 0.75rem 1rem;
-    background: rgba(254, 229, 0, 0.08);
-    border: 1px solid rgba(254, 229, 0, 0.2);
+    background: rgba(115, 96, 242, 0.08);
+    border: 1px solid rgba(115, 96, 242, 0.2);
     border-radius: 12px;
     font-size: 0.85rem;
     color: var(--text-secondary);
@@ -462,43 +448,38 @@ const pageSchema = {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    color: #FEE500;
+    color: #7360F2;
     margin-top: 0.1rem;
   }
 
-  /* Contact Type Toggle */
-  .contact-type-toggle {
+  .hint-content {
     display: flex;
+    flex-direction: column;
     gap: 0.5rem;
-    background: var(--bg-secondary);
-    padding: 0.35rem;
-    border-radius: 12px;
-    border: 1px solid var(--border-color);
   }
 
-  .contact-tab {
-    flex: 1;
-    padding: 0.65rem;
-    border: none;
-    border-radius: 10px;
-    font-size: 0.9rem;
+  .viber-download-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #7360F2;
     font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    background: transparent;
-    color: var(--text-secondary);
+    font-size: 0.82rem;
+    text-decoration: none;
+    transition: opacity 0.2s;
   }
 
-  .contact-tab.active {
-    background: #FEE500;
-    color: #000;
+  .viber-download-link:hover {
+    opacity: 0.8;
+    text-decoration: underline;
   }
 
-  .contact-tab:not(.active):hover {
-    background: var(--border-color);
+  .download-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
   }
 
-  /* Form */
   .form {
     background: var(--bg-secondary);
     border-radius: 16px;
@@ -532,7 +513,6 @@ const pageSchema = {
     color: var(--text-secondary);
   }
 
-  /* Phone Input */
   .phone-input-group {
     display: flex;
     align-items: stretch;
@@ -544,7 +524,7 @@ const pageSchema = {
   }
 
   .phone-input-group:focus-within {
-    border-color: #FEE500;
+    border-color: #7360F2;
   }
 
   .phone-prefix {
@@ -579,52 +559,6 @@ const pageSchema = {
     opacity: 0.7;
   }
 
-  /* KakaoTalk ID Input */
-  .id-input-group {
-    display: flex;
-    align-items: stretch;
-    border: 2px solid var(--border-color);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--bg-input);
-    transition: border-color 0.2s;
-  }
-
-  .id-input-group:focus-within {
-    border-color: #FEE500;
-  }
-
-  .id-prefix {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.85rem 0.75rem;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #FEE500;
-    background: var(--border-color);
-    border-right: 2px solid var(--border-color);
-    user-select: none;
-    min-width: 44px;
-  }
-
-  .id-input {
-    flex: 1;
-    background: transparent;
-    border: none;
-    color: var(--text-primary);
-    padding: 0.85rem 1rem;
-    font-size: 1.1rem;
-    font-weight: 500;
-    outline: none;
-    width: 100%;
-  }
-
-  .id-input::placeholder {
-    color: var(--text-secondary);
-    opacity: 0.7;
-  }
-
   .hint {
     font-size: 0.85rem;
     color: var(--text-secondary);
@@ -637,7 +571,6 @@ const pageSchema = {
     transition: opacity 0.2s;
   }
 
-  /* Message Details */
   .message-details {
     border: 1px solid var(--border-color);
     border-radius: 12px;
@@ -703,7 +636,7 @@ const pageSchema = {
   }
 
   .message-input:focus {
-    border-color: #FEE500;
+    border-color: #7360F2;
   }
 
   .message-input::placeholder {
@@ -711,19 +644,13 @@ const pageSchema = {
     opacity: 0.7;
   }
 
-  /* Form Actions */
-  .form-actions {
-    display: flex;
-    gap: 0.75rem;
-  }
-
   .submit-btn {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.75rem;
-    background: #FEE500;
-    color: #000;
+    background: #7360F2;
+    color: #fff;
     border: none;
     border-radius: 12px;
     padding: 1rem 1.5rem;
@@ -736,9 +663,9 @@ const pageSchema = {
   }
 
   .submit-btn:hover {
-    background: #D4B800;
+    background: #5b4bd5;
     transform: translateY(-1px);
-    box-shadow: 0 6px 20px rgba(254, 229, 0, 0.35);
+    box-shadow: 0 6px 20px rgba(115, 96, 242, 0.35);
   }
 
   .submit-btn:active {
@@ -746,500 +673,16 @@ const pageSchema = {
     box-shadow: none;
   }
 
+  .submit-btn:focus-visible {
+    outline: 2px solid #7360F2;
+    outline-offset: 2px;
+  }
+
   .btn-icon {
     width: 22px;
     height: 22px;
   }
 
-  .copy-link-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    background: transparent;
-    color: #FEE500;
-    border: 2px solid #FEE500;
-    border-radius: 12px;
-    padding: 1rem 1.25rem;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-transform: none;
-  }
-
-  .copy-link-btn:hover {
-    background: rgba(254, 229, 0, 0.1);
-    transform: translateY(-1px);
-  }
-
-  .copy-link-btn.copied {
-    background: #10b981;
-    border-color: #10b981;
-    color: #fff;
-  }
-
-  .copy-link-icon {
-    width: 18px;
-    height: 18px;
-  }
-
-  /* Character Counter */
-  .char-counter {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-top: 0.5rem;
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-  }
-
-  .char-bar {
-    flex: 1;
-    height: 4px;
-    background: var(--border-color);
-    border-radius: 2px;
-    overflow: hidden;
-    max-width: 120px;
-  }
-
-  .char-bar-fill {
-    height: 100%;
-    width: 0%;
-    background: #FEE500;
-    border-radius: 2px;
-    transition: all 0.3s ease;
-  }
-
-  .char-bar-fill.warning {
-    background: #f59e0b;
-  }
-
-  .char-bar-fill.danger {
-    background: #ef4444;
-  }
-
-  /* QR Code Section */
-  .qr-section {
-    background: var(--bg-secondary);
-    border-radius: 16px;
-    border: 1px solid var(--border-color);
-    box-shadow: var(--card-shadow);
-    overflow: hidden;
-  }
-
-  .qr-details {
-    border: none;
-    border-radius: 16px;
-    overflow: hidden;
-  }
-
-  .qr-toggle {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 1.25rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    cursor: pointer;
-    list-style: none;
-    transition: background 0.15s;
-  }
-
-  .qr-toggle::-webkit-details-marker {
-    display: none;
-  }
-
-  .qr-toggle::after {
-    content: '\25BC';
-    margin-left: auto;
-    font-size: 0.65rem;
-    transition: transform 0.2s;
-    opacity: 0.5;
-  }
-
-  .qr-details[open] .qr-toggle::after {
-    transform: rotate(180deg);
-  }
-
-  .qr-toggle:hover {
-    background: var(--border-color);
-  }
-
-  .qr-icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    opacity: 0.7;
-  }
-
-  .qr-body {
-    padding: 0 1.25rem 1.25rem 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .qr-description {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin: 0;
-  }
-
-  .qr-input-group {
-    display: flex;
-    gap: 0.5rem;
-  }
-
-  .qr-input {
-    flex: 1;
-    background: var(--bg-input);
-    border: 2px solid var(--border-color);
-    border-radius: 10px;
-    color: var(--text-primary);
-    padding: 0.75rem 1rem;
-    font-size: 0.9rem;
-    outline: none;
-    transition: border-color 0.2s;
-  }
-
-  .qr-input:focus {
-    border-color: #FEE500;
-  }
-
-  .generate-qr-btn {
-    padding: 0.75rem 1.25rem;
-    background: #FEE500;
-    color: #000;
-    border: none;
-    border-radius: 10px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-
-  .generate-qr-btn:hover {
-    background: #D4B800;
-  }
-
-  .qr-code-container {
-    display: flex;
-    justify-content: center;
-    padding: 1rem;
-    background: #fff;
-    border-radius: 12px;
-    min-height: 200px;
-    align-items: center;
-  }
-
-  .qr-code-container canvas,
-  .qr-code-container img {
-    max-width: 200px;
-    max-height: 200px;
-  }
-
-  /* Favorites Section */
-  .favorites-section {
-    background: var(--bg-secondary);
-    border-radius: 16px;
-    padding: 1.25rem;
-    border: 1px solid var(--border-color);
-    box-shadow: var(--card-shadow);
-  }
-
-  .favorites-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.75rem;
-  }
-
-  .favorites-title {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 0;
-  }
-
-  .fav-star-icon {
-    width: 18px;
-    height: 18px;
-    color: #FEE500;
-  }
-
-  .add-fav-btn {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: #FEE500;
-    background: none;
-    border: 1px solid #FEE500;
-    border-radius: 8px;
-    padding: 0.35rem 0.7rem;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .add-fav-btn:hover {
-    background: rgba(254, 229, 0, 0.1);
-  }
-
-  .add-fav-icon {
-    width: 14px;
-    height: 14px;
-  }
-
-  .favorites-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  :global(.fav-item) {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.65rem 0.85rem;
-    border-radius: 10px;
-    background: var(--bg-input);
-    transition: background 0.15s;
-  }
-
-  :global(.fav-item:hover) {
-    background: var(--border-color);
-  }
-
-  :global(.fav-item-left) {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    flex: 1;
-    min-width: 0;
-  }
-
-  :global(.fav-avatar) {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #FEE500, #D4B800);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #000;
-    font-weight: 700;
-    font-size: 0.85rem;
-    flex-shrink: 0;
-  }
-
-  :global(.fav-info) {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-    min-width: 0;
-  }
-
-  :global(.fav-name) {
-    font-weight: 600;
-    font-size: 0.9rem;
-    color: var(--text-primary);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  :global(.fav-number) {
-    font-size: 0.78rem;
-    color: var(--text-secondary);
-  }
-
-  :global(.fav-actions) {
-    display: flex;
-    gap: 0.35rem;
-  }
-
-  :global(.fav-chat-btn) {
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.3rem 0.6rem;
-    border-radius: 6px;
-    background: #FEE500;
-    color: #000;
-    border: none;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-
-  :global(.fav-chat-btn:hover) {
-    background: #D4B800;
-  }
-
-  :global(.fav-delete-btn) {
-    font-size: 0.7rem;
-    padding: 0.3rem 0.5rem;
-    border-radius: 6px;
-    background: transparent;
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  :global(.fav-delete-btn:hover) {
-    color: #ef4444;
-    border-color: #ef4444;
-  }
-
-  :global(.fav-empty) {
-    text-align: center;
-    padding: 1.5rem;
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-  }
-
-  /* Favorite Modal */
-  .fav-modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    padding: 1rem;
-  }
-
-  .fav-modal {
-    background: var(--bg-secondary);
-    border-radius: 16px;
-    width: 100%;
-    max-width: 360px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-    border: 1px solid var(--border-color);
-  }
-
-  .fav-modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1rem 1.25rem;
-    border-bottom: 1px solid var(--border-color);
-  }
-
-  .fav-modal-header h4 {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text-primary);
-  }
-
-  .close-modal-btn {
-    width: 28px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: none;
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    border-radius: 6px;
-    transition: all 0.2s;
-  }
-
-  .close-modal-btn:hover {
-    background: var(--border-color);
-    color: var(--text-primary);
-  }
-
-  .close-modal-btn svg {
-    width: 16px;
-    height: 16px;
-  }
-
-  .fav-modal-body {
-    padding: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-  }
-
-  .fav-input {
-    background: var(--bg-input);
-    border: 2px solid var(--border-color);
-    border-radius: 10px;
-    color: var(--text-primary);
-    padding: 0.8rem 1rem;
-    font-size: 0.95rem;
-    outline: none;
-    transition: border-color 0.2s;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .fav-input:focus {
-    border-color: #FEE500;
-  }
-
-  .fav-contact-display {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    padding: 0.6rem 0.8rem;
-    background: var(--bg-input);
-    border-radius: 8px;
-  }
-
-  .fav-modal-footer {
-    display: flex;
-    gap: 0.75rem;
-    padding: 1rem 1.25rem;
-    border-top: 1px solid var(--border-color);
-  }
-
-  .modal-cancel-btn,
-  .modal-save-btn {
-    flex: 1;
-    padding: 0.7rem;
-    border-radius: 10px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.2s;
-    border: none;
-  }
-
-  .modal-cancel-btn {
-    background: var(--bg-input);
-    color: var(--text-secondary);
-    border: 1px solid var(--border-color);
-  }
-
-  .modal-cancel-btn:hover {
-    background: var(--border-color);
-  }
-
-  .modal-save-btn {
-    background: #FEE500;
-    color: #000;
-  }
-
-  .modal-save-btn:hover {
-    background: #D4B800;
-  }
-
-  /* History Section */
   .history-section {
     background: var(--bg-secondary);
     border-radius: 16px;
@@ -1308,7 +751,7 @@ const pageSchema = {
   }
 
   :global(.history-number:hover) {
-    color: #FEE500;
+    color: #7360F2;
   }
 
   :global(.history-time) {
@@ -1321,15 +764,16 @@ const pageSchema = {
     font-weight: 600;
     padding: 0.3rem 0.65rem;
     border-radius: 6px;
-    background: #FEE500;
-    color: #000;
+    background: #7360F2;
+    color: #fff;
     border: none;
     cursor: pointer;
     transition: background 0.2s;
+    text-transform: none;
   }
 
   :global(.history-chat-btn:hover) {
-    background: #D4B800;
+    background: #5b4bd5;
   }
 
   :global(.history-left) {
@@ -1338,145 +782,9 @@ const pageSchema = {
     gap: 0.15rem;
   }
 
-  /* Templates Section */
-  .templates-section {
-    background: var(--bg-secondary);
-    border-radius: 16px;
-    border: 1px solid var(--border-color);
-    box-shadow: var(--card-shadow);
-    overflow: hidden;
-  }
-
-  .templates-details {
-    border: none;
-    border-radius: 16px;
-    overflow: hidden;
-  }
-
-  .templates-toggle {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 1rem 1.25rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    cursor: pointer;
-    list-style: none;
-    transition: background 0.15s;
-  }
-
-  .templates-toggle::-webkit-details-marker {
-    display: none;
-  }
-
-  .templates-toggle::after {
-    content: '\25BC';
-    margin-left: auto;
-    font-size: 0.65rem;
-    transition: transform 0.2s;
-    opacity: 0.5;
-  }
-
-  .templates-details[open] .templates-toggle::after {
-    transform: rotate(180deg);
-  }
-
-  .templates-toggle:hover {
-    background: var(--border-color);
-  }
-
-  .template-icon {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-    opacity: 0.7;
-  }
-
-  .templates-body {
-    padding: 0 1.25rem 1.25rem 1.25rem;
-  }
-
-  .template-tabs {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
-    flex-wrap: wrap;
-  }
-
-  .template-tab {
-    font-size: 0.8rem;
-    font-weight: 500;
-    padding: 0.45rem 0.85rem;
-    border-radius: 20px;
-    border: 1px solid var(--border-color);
-    background: transparent;
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.2s;
-    white-space: nowrap;
-  }
-
-  .template-tab:hover {
-    border-color: #FEE500;
-    color: #FEE500;
-  }
-
-  .template-tab.active {
-    background: #FEE500;
-    border-color: #FEE500;
-    color: #000;
-  }
-
-  .templates-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 0.6rem;
-  }
-
-  :global(.template-card) {
-    background: var(--bg-input);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 0.75rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-  }
-
-  :global(.template-card:hover) {
-    border-color: #FEE500;
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(254, 229, 0, 0.15);
-  }
-
-  :global(.template-card-text) {
-    font-size: 0.82rem;
-    line-height: 1.5;
-    color: var(--text-primary);
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  :global(.template-card-action) {
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: #FEE500;
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-  }
-
   /* Cross-link section */
   .cross-link-section {
     margin-top: 0.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
   }
 
   .cross-link-card {
@@ -1492,14 +800,15 @@ const pageSchema = {
   }
 
   .cross-link-card:hover {
-    border-color: #FEE500;
-    box-shadow: 0 4px 12px rgba(254, 229, 0, 0.1);
+    border-color: #25D366;
+    box-shadow: 0 4px 12px rgba(37, 211, 102, 0.1);
   }
 
   .cross-link-icon {
     width: 24px;
     height: 24px;
     flex-shrink: 0;
+    color: #25D366;
   }
 
   .cross-link-title {
@@ -1637,9 +946,614 @@ const pageSchema = {
     color: var(--text-secondary);
   }
 
+
+
+  /* Form Actions (Submit + Copy Link) */
+  .form-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .copy-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: #7360F2;
+    border: 2px solid #7360F2;
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: none;
+  }
+
+  .copy-link-btn:hover {
+    background: rgba(115, 96, 242, 0.1);
+    transform: translateY(-1px);
+  }
+
+  .copy-link-btn.copied {
+    background: #10b981;
+    border-color: #10b981;
+    color: #fff;
+  }
+
+  .copy-link-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Character Counter */
+  .char-counter {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  .char-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--border-color);
+    border-radius: 2px;
+    overflow: hidden;
+    max-width: 120px;
+  }
+
+  .char-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #10b981;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  .char-bar-fill.warning {
+    background: #f59e0b;
+  }
+
+  .char-bar-fill.danger {
+    background: #ef4444;
+  }
+
+  /* Favorites Section */
+  .favorites-section {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 1.25rem;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+  }
+
+  .favorites-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.75rem;
+  }
+
+  .favorites-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .fav-star-icon {
+    width: 18px;
+    height: 18px;
+    color: #f59e0b;
+  }
+
+  .add-fav-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #7360F2;
+    background: none;
+    border: 1px solid #7360F2;
+    border-radius: 8px;
+    padding: 0.35rem 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .add-fav-btn:hover {
+    background: rgba(115, 96, 242, 0.1);
+  }
+
+  .add-fav-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  .favorites-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  :global(.fav-item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    background: var(--bg-input);
+    transition: background 0.15s;
+  }
+
+  :global(.fav-item:hover) {
+    background: var(--border-color);
+  }
+
+  :global(.fav-item-left) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 1;
+    min-width: 0;
+  }
+
+  :global(.fav-avatar) {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7360F2, #a78bfa);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  :global(.fav-info) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  :global(.fav-name) {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  :global(.fav-number) {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+
+  :global(.fav-actions) {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  :global(.fav-chat-btn) {
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    background: #7360F2;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  :global(.fav-chat-btn:hover) {
+    background: #5b4bd5;
+  }
+
+  :global(.fav-delete-btn) {
+    font-size: 0.7rem;
+    padding: 0.3rem 0.5rem;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  :global(.fav-delete-btn:hover) {
+    color: #ef4444;
+    border-color: #ef4444;
+  }
+
+  :global(.fav-empty) {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+  }
+
+  /* Favorite Modal */
+  .fav-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+  }
+
+  .fav-modal {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--border-color);
+  }
+
+  .fav-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .fav-modal-header h4 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .close-modal-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .close-modal-btn:hover {
+    background: var(--border-color);
+    color: var(--text-primary);
+  }
+
+  .close-modal-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .fav-modal-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .fav-input {
+    background: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    color: var(--text-primary);
+    padding: 0.8rem 1rem;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .fav-input:focus {
+    border-color: #7360F2;
+  }
+
+  .fav-phone-display {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    padding: 0.6rem 0.8rem;
+    background: var(--bg-input);
+    border-radius: 8px;
+  }
+
+  .fav-modal-footer {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .modal-cancel-btn,
+  .modal-save-btn {
+    flex: 1;
+    padding: 0.7rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  .modal-cancel-btn {
+    background: var(--bg-input);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+  }
+
+  .modal-cancel-btn:hover {
+    background: var(--border-color);
+  }
+
+  .modal-save-btn {
+    background: #7360F2;
+    color: #fff;
+  }
+
+  .modal-save-btn:hover {
+    background: #5b4bd5;
+  }
+
+  /* Templates Section */
+  .templates-section {
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+  }
+
+  .templates-details {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .templates-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    list-style: none;
+    transition: background 0.15s;
+  }
+
+  .templates-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .templates-toggle::after {
+    content: '\25BC';
+    margin-left: auto;
+    font-size: 0.65rem;
+    transition: transform 0.2s;
+    opacity: 0.5;
+  }
+
+  .templates-details[open] .templates-toggle::after {
+    transform: rotate(180deg);
+  }
+
+  .templates-toggle:hover {
+    background: var(--border-color);
+  }
+
+  .template-icon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  .templates-body {
+    padding: 0 1.25rem 1.25rem 1.25rem;
+  }
+
+  .template-tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .template-tab {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.45rem 0.85rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .template-tab:hover {
+    border-color: #7360F2;
+    color: #7360F2;
+  }
+
+  .template-tab.active {
+    background: #7360F2;
+    border-color: #7360F2;
+    color: #fff;
+  }
+
+  .templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.6rem;
+  }
+
+  :global(.template-card) {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  :global(.template-card:hover) {
+    border-color: #7360F2;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(115, 96, 242, 0.15);
+  }
+
+  :global(.template-card-text) {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text-primary);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  :global(.template-card-action) {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #7360F2;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  /* ===== QR Code Section ===== */
+  .qr-section {
+    background: var(--card-bg, rgba(255,255,255,0.05));
+    border: 1px solid var(--border-color, rgba(255,255,255,0.1));
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .qr-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 0.5rem 0;
+  }
+
+  .qr-icon {
+    width: 24px;
+    height: 24px;
+    color: #7360F2;
+  }
+
+  .qr-subtitle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin: 0 0 1rem 0;
+  }
+
+  .qr-canvas {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+    padding: 1rem;
+    background: var(--bg-secondary, rgba(255,255,255,0.02));
+    border-radius: 12px;
+    border: 1px dashed var(--border-color, rgba(255,255,255,0.15));
+  }
+
+  .qr-canvas canvas,
+  .qr-canvas img {
+    max-width: 200px;
+    height: auto !important;
+    border-radius: 8px;
+  }
+
+  .qr-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .download-btn,
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .download-btn {
+    background: linear-gradient(135deg, #7360F2 0%, #5b4cc4 100%);
+    color: white;
+  }
+
+  .download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(115, 96, 242, 0.35);
+  }
+
+  .print-btn {
+    background: var(--bg-secondary, rgba(255,255,255,0.08));
+    color: var(--text-primary);
+    border: 1px solid var(--border-color, rgba(255,255,255,0.15));
+  }
+
+  .print-btn:hover {
+    background: var(--bg-hover, rgba(255,255,255,0.12));
+    border-color: #7360F2;
+  }
+
+  .btn-icon {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.5;
+  }
+
   @media (max-width: 520px) {
     .title {
-      font-size: 1.6rem;
+      font-size: 1.75rem;
     }
 
     .form {
@@ -1652,10 +1566,6 @@ const pageSchema = {
     
     .copy-link-btn {
       justify-content: center;
-    }
-
-    .qr-input-group {
-      flex-direction: column;
     }
     
     .seo-heading {
@@ -1672,52 +1582,57 @@ const pageSchema = {
     .templates-grid {
       grid-template-columns: 1fr;
     }
+    
+    .qr-section {
+      padding: 1rem;
+    }
+    
+    .qr-canvas {
+      min-height: 160px;
+      padding: 0.75rem;
+    }
+    
+    .qr-canvas canvas,
+    .qr-canvas img {
+      max-width: 160px;
+    }
+    
+    .qr-actions {
+      flex-direction: column;
+    }
+    
+    .download-btn,
+    .print-btn {
+      width: 100%;
+      justify-content: center;
+    }
   }
 </style>
 
 <script define:vars={{ lang }}>
-  // ==================== CONTACT TYPE TOGGLE ====================
-  const contactTabs = document.querySelectorAll('.contact-tab');
-  const phoneSection = document.getElementById('phone-section');
-  const idSection = document.getElementById('id-section');
+  // Desktop detection — show download link if user is on desktop
+  const isDesktop = !/Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
+  const hintDownloadLink = document.getElementById('viber-download-link');
+  const hintDownloadText = document.getElementById('viber-hint-text');
+  if (isDesktop && hintDownloadLink) {
+    hintDownloadLink.style.display = 'inline-flex';
+  }
+
+  const form = document.getElementById('viber-form');
   const phoneInput = document.getElementById('phone');
-  const kakaoIdInput = document.getElementById('kakao-id');
-
-  let currentContactType = 'phone';
-
-  contactTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      contactTabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      currentContactType = tab.dataset.type;
-
-      if (currentContactType === 'phone') {
-        phoneSection.style.display = 'block';
-        idSection.style.display = 'none';
-      } else {
-        phoneSection.style.display = 'none';
-        idSection.style.display = 'block';
-        kakaoIdInput.focus();
-      }
-      errorMsg.textContent = '';
-    });
-  });
-
-  // ==================== FORM ELEMENTS ====================
-  const form = document.getElementById('kakao-form');
   const messageInput = document.getElementById('message');
   const errorMsg = document.getElementById('error-msg');
   const historySection = document.getElementById('history-section');
   const historyList = document.getElementById('history-list');
   const clearBtn = document.getElementById('clear-history');
 
-  const STORAGE_KEY = 'opnchat-kakao-history';
+  const STORAGE_KEY = 'opnchat-viber-history';
   const MAX_HISTORY = 5;
 
   const localeMap = { en: 'en-US', es: 'es-ES', pt: 'pt-BR', id: 'id-ID', ru: 'ru-RU', ar: 'ar-SA', de: 'de-DE' };
   const locale = localeMap[lang] || 'en-US';
 
-  const chatLabel = 'KakaoTalk';
+  const chatLabel = 'Viber';
 
   // Phone input — digits only
   phoneInput.addEventListener('input', () => {
@@ -1727,36 +1642,7 @@ const pageSchema = {
     errorMsg.textContent = '';
   });
 
-  // KakaoID input — alphanumeric only
-  kakaoIdInput.addEventListener('input', () => {
-    let val = kakaoIdInput.value.replace(/[^a-zA-Z0-9_.-]/g, '');
-    if (val.length > 30) val = val.slice(0, 30);
-    kakaoIdInput.value = val.toLowerCase();
-    errorMsg.textContent = '';
-  });
-
-  // ==================== CHARACTER COUNTER ====================
-  const charCount = document.getElementById('char-count');
-  const charBarFill = document.getElementById('char-bar-fill');
-  const MAX_CHARS = 5000;
-
-  function updateCharCounter() {
-    const len = messageInput.value.length;
-    charCount.textContent = len;
-    const percent = (len / MAX_CHARS) * 100;
-    charBarFill.style.width = Math.min(percent, 100) + '%';
-    
-    charBarFill.classList.remove('warning', 'danger');
-    if (percent > 90) {
-      charBarFill.classList.add('danger');
-    } else if (percent > 70) {
-      charBarFill.classList.add('warning');
-    }
-  }
-
-  messageInput.addEventListener('input', updateCharCounter);
-
-  // ==================== HISTORY ====================
+  // Load history from localStorage
   function loadHistory() {
     try {
       const data = localStorage.getItem(STORAGE_KEY);
@@ -1766,9 +1652,10 @@ const pageSchema = {
     }
   }
 
-  function saveHistory(contactValue, contactType) {
-    const history = loadHistory().filter(h => h.value !== contactValue || h.type !== contactType);
-    history.unshift({ value: contactValue, type: contactType, timestamp: Date.now() });
+  // Save — store clean digits (no +), display with +
+  function saveHistory(cleanDigits) {
+    const history = loadHistory().filter(h => h.number !== cleanDigits);
+    history.unshift({ number: cleanDigits, timestamp: Date.now() });
     if (history.length > MAX_HISTORY) history.pop();
     localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
     renderHistory();
@@ -1784,32 +1671,22 @@ const pageSchema = {
     historyList.innerHTML = '';
 
     history.forEach(item => {
+      const digits = item.number.replace(/\D/g, '');
       const li = document.createElement('li');
       li.className = 'history-item';
 
+      // Left side: number + time
       const leftDiv = document.createElement('div');
       leftDiv.className = 'history-left';
 
       const numSpan = document.createElement('span');
       numSpan.className = 'history-number';
-      numSpan.textContent = item.type === 'id' ? `@${item.value}` : `+${item.value}`;
+      numSpan.textContent = '+' + digits;
+      // Click number → fill input
       numSpan.addEventListener('click', (e) => {
         e.stopPropagation();
-        if (item.type === 'id') {
-          kakaoIdInput.value = item.value;
-          currentContactType = 'id';
-          contactTabs.forEach(t => t.classList.remove('active'));
-          document.querySelector('[data-type="id"]').classList.add('active');
-          phoneSection.style.display = 'none';
-          idSection.style.display = 'block';
-        } else {
-          phoneInput.value = item.value;
-          currentContactType = 'phone';
-          contactTabs.forEach(t => t.classList.remove('active'));
-          document.querySelector('[data-type="phone"]').classList.add('active');
-          phoneSection.style.display = 'block';
-          idSection.style.display = 'none';
-        }
+        phoneInput.value = digits;
+        phoneInput.focus();
       });
 
       const timeSpan = document.createElement('span');
@@ -1820,13 +1697,14 @@ const pageSchema = {
       leftDiv.appendChild(numSpan);
       leftDiv.appendChild(timeSpan);
 
+      // Right side: Chat button
       const chatBtn = document.createElement('button');
       chatBtn.type = 'button';
       chatBtn.className = 'history-chat-btn';
       chatBtn.textContent = chatLabel;
       chatBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        openKakaoChat(item.value, item.type);
+        window.open(`viber://chat?number=%2B${digits}`, '_self');
       });
 
       li.appendChild(leftDiv);
@@ -1835,71 +1713,54 @@ const pageSchema = {
     });
   }
 
+  // Clear history
   clearBtn.addEventListener('click', () => {
     localStorage.removeItem(STORAGE_KEY);
     renderHistory();
   });
 
+  // Initial render
   renderHistory();
-
-  // ==================== KAKAO TALK DEEP LINK ====================
-  function openKakaoChat(value, type) {
-    let url;
-    const message = messageInput.value.trim();
-
-    if (type === 'id') {
-      // KakaoTalk ID format: kakaotalk://profile?userId={ID}
-      url = `kakaotalk://profile?userId=${encodeURIComponent(value)}`;
-    } else {
-      // Phone format: kakaotalk://send?phone={number}
-      url = `kakaotalk://send?phone=+${value}`;
-    }
-
-    if (message) {
-      url += `&message=${encodeURIComponent(message)}`;
-    }
-
-    saveHistory(value, type);
-    window.open(url, '_self');
-  }
 
   // Form submit
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     errorMsg.textContent = '';
 
+    const rawPhone = phoneInput.value.replace(/\D/g, '');
+    const message = messageInput.value.trim();
+
+    // Error messages by language
     const errorMessages = {
-      validPhone: lang === 'ru' ? 'Введите корректный номер телефона' : 'Please enter a valid phone number',
-      shortPhone: lang === 'ru' ? 'Номер телефона слишком короткий' : 'Phone number is too short',
-      validId: lang === 'ru' ? 'Введите корректный KakaoTalk ID' : 'Please enter a valid KakaoTalk ID',
-      noContact: lang === 'ru' ? 'Введите номер или KakaoTalk ID' : 'Please enter phone number or KakaoTalk ID'
+      valid: lang === 'ru' ? 'Введите корректный номер телефона' : lang === 'es' ? 'Ingresa un número de teléfono válido' : lang === 'pt' ? 'Insira um número de telefone válido' : lang === 'de' ? 'Bitte geben Sie eine gültige Telefonnummer ein' : lang === 'id' ? 'Masukkan nomor telepon yang valid' : lang === 'ar' ? 'أدخل رقم هاتف صالح' : 'Please enter a valid phone number',
+      short: lang === 'ru' ? 'Номер телефона слишком короткий' : lang === 'es' ? 'El número de teléfono es demasiado corto' : lang === 'pt' ? 'O número de telefone é muito curto' : lang === 'de' ? 'Die Telefonnummer ist zu kurz' : lang === 'id' ? 'Nomor telepon terlalu pendek' : lang === 'ar' ? 'رقم الهاتف قصير جداً' : 'Phone number is too short',
     };
 
-    if (currentContactType === 'phone') {
-      const rawPhone = phoneInput.value.replace(/\D/g, '');
-      if (rawPhone.length < 7) {
-        errorMsg.textContent = errorMessages.validPhone;
-        phoneInput.focus();
-        return;
-      }
-      if (rawPhone.length < 10) {
-        errorMsg.textContent = errorMessages.shortPhone;
-        phoneInput.focus();
-        return;
-      }
-      openKakaoChat(rawPhone, 'phone');
-    } else {
-      const kakaoId = kakaoIdInput.value.trim();
-      if (kakaoId.length < 2) {
-        errorMsg.textContent = errorMessages.validId;
-        kakaoIdInput.focus();
-        return;
-      }
-      openKakaoChat(kakaoId, 'id');
+    if (rawPhone.length < 7) {
+      errorMsg.textContent = errorMessages.valid;
+      phoneInput.focus();
+      return;
     }
+
+    if (rawPhone.length < 10) {
+      errorMsg.textContent = errorMessages.short;
+      phoneInput.focus();
+      return;
+    }
+
+    // Save clean digits (without +)
+    saveHistory(rawPhone);
+
+    // Viber deep link: viber://chat?number=%2B{phone}
+    // Note: Viber requires the + prefix (URL-encoded as %2B)
+    let url = `viber://chat?number=%2B${rawPhone}`;
+    if (message) {
+      url += `&text=${encodeURIComponent(message)}`;
+    }
+    window.open(url, '_self');
   });
 
-  // Keyboard shortcuts
+  // Keyboard shortcut — Enter to submit when phone is focused
   phoneInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
@@ -1907,39 +1768,47 @@ const pageSchema = {
     }
   });
 
-  kakaoIdInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      form.dispatchEvent(new Event('submit', { cancelable: true }));
+  // ==================== CHARACTER COUNTER ====================
+  const charCount = document.getElementById('char-count');
+  const charBarFill = document.getElementById('char-bar-fill');
+  const MAX_CHARS = 7000;
+
+  function updateCharCounter() {
+    const len = messageInput.value.length;
+    charCount.textContent = len;
+    const percent = (len / MAX_CHARS) * 100;
+    charBarFill.style.width = Math.min(percent, 100) + '%';
+    
+    // Color coding
+    charBarFill.classList.remove('warning', 'danger');
+    if (percent > 90) {
+      charBarFill.classList.add('danger');
+    } else if (percent > 70) {
+      charBarFill.classList.add('warning');
     }
-  });
+  }
+
+  messageInput.addEventListener('input', updateCharCounter);
 
   // ==================== COPY LINK BUTTON ====================
   const copyLinkBtn = document.getElementById('copy-link-btn');
   const copyLinkText = document.getElementById('copy-link-text');
 
   copyLinkBtn.addEventListener('click', async () => {
-    let value, type;
-    if (currentContactType === 'phone') {
-      value = phoneInput.value.replace(/\D/g, '');
-      type = 'phone';
-    } else {
-      value = kakaoIdInput.value.trim();
-      type = 'id';
-    }
-
-    if (!value || value.length < 2) {
-      errorMsg.textContent = lang === 'ru' ? 'Сначала введите контактные данные' : 'Please enter contact details first';
+    const rawPhone = phoneInput.value.replace(/\D/g, '');
+    if (rawPhone.length < 7) {
+      errorMsg.textContent = lang === 'ru' ? 'Сначала введите номер телефона' : 'Please enter a phone number first';
+      phoneInput.focus();
       return;
     }
-
-    let url;
-    if (type === 'id') {
-      url = `https://www.kakaocorp.com/service/KakaoTalk?userId=${encodeURIComponent(value)}`;
-    } else {
-      url = `https://www.kakaocorp.com/service/KakaoTalk?phone=+${value}`;
+    
+    let url = `https://www.viber.com/contact/?number=%2B${rawPhone}`;
+    const message = messageInput.value.trim();
+    if (message) {
+      // Viber doesn't support pre-filled text in web links, but we can include it as reference
+      url += `&text=${encodeURIComponent(message)}`;
     }
-
+    
     try {
       await navigator.clipboard.writeText(url);
       copyLinkBtn.classList.add('copied');
@@ -1950,6 +1819,7 @@ const pageSchema = {
         copyLinkText.textContent = originalText;
       }, 2000);
     } catch (err) {
+      // Fallback for older browsers
       const textarea = document.createElement('textarea');
       textarea.value = url;
       document.body.appendChild(textarea);
@@ -1964,13 +1834,13 @@ const pageSchema = {
   });
 
   // ==================== FAVORITES SYSTEM ====================
-  const FAV_KEY = 'opnchat-kakao-favorites';
+  const FAV_KEY = 'opnchat-viber-favorites';
   const favoritesSection = document.getElementById('favorites-section');
   const favoritesList = document.getElementById('favorites-list');
   const addFavBtn = document.getElementById('add-favorite-btn');
   const favModalOverlay = document.getElementById('fav-modal-overlay');
   const favNameInput = document.getElementById('fav-name-input');
-  const favContactDisplay = document.getElementById('fav-contact-display');
+  const favPhoneValue = document.getElementById('fav-phone-value');
   const closeFavModal = document.getElementById('close-fav-modal');
   const cancelFavBtn = document.getElementById('cancel-fav-btn');
   const saveFavBtn = document.getElementById('save-fav-btn');
@@ -2004,6 +1874,7 @@ const pageSchema = {
       const li = document.createElement('li');
       li.className = 'fav-item';
 
+      // Left side: avatar + info
       const leftDiv = document.createElement('div');
       leftDiv.className = 'fav-item-left';
 
@@ -2018,15 +1889,16 @@ const pageSchema = {
       nameSpan.className = 'fav-name';
       nameSpan.textContent = fav.name;
 
-      const valueSpan = document.createElement('span');
-      valueSpan.className = 'fav-number';
-      valueSpan.textContent = fav.type === 'id' ? `@${fav.value}` : `+${fav.value}`;
+      const numSpan = document.createElement('span');
+      numSpan.className = 'fav-number';
+      numSpan.textContent = '+' + fav.number;
 
       infoDiv.appendChild(nameSpan);
-      infoDiv.appendChild(valueSpan);
+      infoDiv.appendChild(numSpan);
       leftDiv.appendChild(avatar);
       leftDiv.appendChild(infoDiv);
 
+      // Right side: actions
       const actionsDiv = document.createElement('div');
       actionsDiv.className = 'fav-actions';
 
@@ -2036,7 +1908,7 @@ const pageSchema = {
       chatBtn.textContent = chatLabel;
       chatBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        openKakaoChat(fav.value, fav.type);
+        window.open(`viber://chat?number=%2B${fav.number}`, '_self');
       });
 
       const deleteBtn = document.createElement('button');
@@ -2057,22 +1929,10 @@ const pageSchema = {
       li.appendChild(leftDiv);
       li.appendChild(actionsDiv);
 
+      // Click on item → fill input
       li.addEventListener('click', () => {
-        if (fav.type === 'id') {
-          kakaoIdInput.value = fav.value;
-          currentContactType = 'id';
-          contactTabs.forEach(t => t.classList.remove('active'));
-          document.querySelector('[data-type="id"]').classList.add('active');
-          phoneSection.style.display = 'none';
-          idSection.style.display = 'block';
-        } else {
-          phoneInput.value = fav.value;
-          currentContactType = 'phone';
-          contactTabs.forEach(t => t.classList.remove('active'));
-          document.querySelector('[data-type="phone"]').classList.add('active');
-          phoneSection.style.display = 'block';
-          idSection.style.display = 'none';
-        }
+        phoneInput.value = fav.number;
+        phoneInput.focus();
       });
 
       favoritesList.appendChild(li);
@@ -2080,23 +1940,13 @@ const pageSchema = {
   }
 
   function openFavModal() {
-    let value, type;
-    if (currentContactType === 'phone') {
-      value = phoneInput.value.replace(/\D/g, '');
-      type = 'phone';
-    } else {
-      value = kakaoIdInput.value.trim();
-      type = 'id';
-    }
-
-    if (!value || value.length < 2) {
-      errorMsg.textContent = lang === 'ru' ? 'Сначала введите контактные данные' : 'Please enter contact details first';
+    const rawPhone = phoneInput.value.replace(/\D/g, '');
+    if (rawPhone.length < 7) {
+      errorMsg.textContent = lang === 'ru' ? 'Сначала введите номер телефона' : 'Please enter a phone number first';
+      phoneInput.focus();
       return;
     }
-
-    favContactDisplay.innerHTML = type === 'id' 
-      ? `<strong>KakaoTalk ID:</strong> @${value}`
-      : `<strong>${lang === 'ru' ? 'Телефон' : 'Phone'}:</strong> +${value}`;
+    favPhoneValue.textContent = rawPhone;
     favNameInput.value = '';
     favModalOverlay.style.display = 'flex';
     setTimeout(() => favNameInput.focus(), 100);
@@ -2112,120 +1962,30 @@ const pageSchema = {
   cancelFavBtn.addEventListener('click', closeFavModalFn);
 
   saveFavBtn.addEventListener('click', () => {
-    const name = favNameInput.trim();
+    const name = favNameInput.value.trim();
+    const number = favPhoneValue.textContent;
+    
     if (!name) {
       favNameInput.style.borderColor = '#ef4444';
       return;
     }
-
-    let value, type;
-    if (currentContactType === 'phone') {
-      value = phoneInput.value.replace(/\D/g, '');
-      type = 'phone';
-    } else {
-      value = kakaoIdInput.value.trim();
-      type = 'id';
-    }
-
+    
     const favorites = loadFavorites();
-    favorites.unshift({ name, value, type, timestamp: Date.now() });
+    favorites.unshift({ name, number, timestamp: Date.now() });
     saveFavorites(favorites);
     renderFavorites();
     closeFavModalFn();
   });
 
+  // Close modal on overlay click
   favModalOverlay.addEventListener('click', (e) => {
     if (e.target === favModalOverlay) {
       closeFavModalFn();
     }
   });
 
+  // Initial render
   renderFavorites();
-
-  // ==================== QR CODE GENERATOR ====================
-  const qrValueInput = document.getElementById('qr-value-input');
-  const generateQrBtn = document.getElementById('generate-qr-btn');
-  const qrCodeContainer = document.getElementById('qr-code-container');
-
-  generateQrBtn.addEventListener('click', () => {
-    const value = qrValueInput.value.trim();
-    if (!value) {
-      qrCodeContainer.innerHTML = `<p style="color:var(--text-secondary);font-size:0.85rem;">${lang === 'ru' ? 'Введите значение для QR-кода' : 'Enter a value for QR code'}</p>`;
-      return;
-    }
-
-    // Create simple QR-like visual representation
-    // In production, you'd use a library like qrcode.js
-    const qrData = value.startsWith('@') 
-      ? `kakaotalk://profile?userId=${value.substring(1)}`
-      : `kakaotalk://send?phone=${value.startsWith('+') ? value : '+' + value}`;
-
-    // Generate a visual QR representation using canvas
-    const canvas = document.createElement('canvas');
-    canvas.width = 200;
-    canvas.height = 200;
-    const ctx = canvas.getContext('2d');
-
-    // Background
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(0, 0, 200, 200);
-
-    // Draw pattern based on input hash
-    const hash = value.split('').reduce((acc, char, i) => acc + char.charCodeAt(0) * (i + 1), 0);
-    const cellSize = 8;
-    const gridSize = Math.floor(200 / cellSize);
-
-    ctx.fillStyle = '#000000';
-
-    // Position markers (corners)
-    drawPositionMarker(ctx, 0, 0, cellSize * 7);
-    drawPositionMarker(ctx, (gridSize - 7) * cellSize, 0, cellSize * 7);
-    drawPositionMarker(ctx, 0, (gridSize - 7) * cellSize, cellSize * 7);
-
-    // Data area pattern
-    for (let row = 0; row < gridSize; row++) {
-      for (let col = 0; col < gridSize; col++) {
-        // Skip position marker areas
-        if ((row < 8 && col < 8) || (row < 8 && col >= gridSize - 8) || (row >= gridSize - 8 && col < 8)) {
-          continue;
-        }
-        
-        const seed = (hash * (row + 1) * (col + 1)) % 100;
-        if (seed < 50) {
-          ctx.fillRect(col * cellSize, row * cellSize, cellSize - 1, cellSize - 1);
-        }
-      }
-    }
-
-    // Add KakaoTalk label
-    ctx.fillStyle = '#FEE500';
-    ctx.fillRect(70, 85, 60, 30);
-    ctx.fillStyle = '#000000';
-    ctx.font = 'bold 10px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('KakaoTalk', 100, 104);
-
-    qrCodeContainer.innerHTML = '';
-    qrCodeContainer.appendChild(canvas);
-
-    // Add download hint
-    const hint = document.createElement('p');
-    hint.style.cssText = 'margin-top:0.5rem;font-size:0.78rem;color:var(--text-secondary);text-align:center;';
-    hint.textContent = lang === 'ru' ? 'Отсканируйте для добавления в KakaoTalk' : 'Scan to add on KakaoTalk';
-    qrCodeContainer.appendChild(hint);
-  });
-
-  function drawPositionMarker(ctx, x, y, size) {
-    // Outer square
-    ctx.fillStyle = '#000000';
-    ctx.fillRect(x, y, size, size);
-    // Inner white
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x + 2 * 8, y + 2 * 8, size - 4 * 8, size - 4 * 8);
-    // Center black
-    ctx.fillStyle = '#000000';
-    ctx.fillRect(x + 3 * 8, y + 3 * 8, size - 6 * 8, size - 6 * 8);
-  }
 
   // ==================== MESSAGE TEMPLATES ====================
   const templatesGrid = document.getElementById('templates-grid');
@@ -2238,13 +1998,15 @@ const pageSchema = {
       { text: lang === 'ru' ? 'Приветствую! 👋 Надеюсь, у вас отличный день.' : 'Greetings! 👋 Hope you\'re having a great day.', emoji: '🌟' },
       { text: lang === 'ru' ? 'Здравствуйте! ✨ Пишу по делу.' : 'Hello! ✅ Writing regarding an important matter.', emoji: '✨' },
       { text: lang === 'ru' ? 'Привет! Давно не виделись! 🤗' : 'Hey! Long time no see! 🤗', emoji: '🤗' },
+      { text: lang === 'ru' ? 'Доброго времени суток! 🌅' : 'Good time of day! 🌅', emoji: '🌅' },
     ],
     business: [
-      { text: lang === 'ru' ? 'Здравствуйте! По поводу нашего заказа.' : 'Hello! Regarding our order.', emoji: '📦' },
-      { text: lang === 'ru' ? 'Добрый день! Интересует ваша услуга.' : 'Good day! Interested in your service.', emoji: '💼' },
-      { text: lang === 'ru' ? 'Коллеги, напоминаю о встрече.' : 'Team, reminder about the meeting.', emoji: '📅' },
-      { text: lang === 'ru' ? 'Отправляю отчёт. Пожалуйста, проверьте.' : 'Sending the report. Please review.', emoji: '📊' },
+      { text: lang === 'ru' ? 'Здравствуйте! По поводу нашего заказа №{order}' : 'Hello! Regarding our order #{order}', emoji: '📦' },
+      { text: lang === 'ru' ? 'Добрый день! Интересует ваша услуга/товар.' : 'Good day! Interested in your service/product.', emoji: '💼' },
+      { text: lang === 'ru' ? 'Коллеги, напоминаю о встрере в {time}' : 'Team, reminder about the meeting at {time}', emoji: '📅' },
+      { text: lang === 'ru' ? 'Отправляю отчёт за {period}. Пожалуйста, проверьте.' : 'Sending the report for {period}. Please review.', emoji: '📊' },
       { text: lang === 'ru' ? 'Благодарим за сотрудничество! 🙏' : 'Thank you for your cooperation! 🙏', emoji: '🤝' },
+      { text: lang === 'ru' ? 'Подтвердите получение, пожалуйста. ✓' : 'Please confirm receipt. ✓', emoji: '✓' },
     ],
     personal: [
       { text: lang === 'ru' ? 'Скучаю по тебе! 💕 Когда созвонимся?' : 'Missing you! 💕 When can we talk?', emoji: '💕' },
@@ -2252,14 +2014,15 @@ const pageSchema = {
       { text: lang === 'ru' ? 'Поздравляю! 🎊 Ты лучший(ая)!' : 'Congratulations! 🎊 You\'re the best!', emoji: '🎊' },
       { text: lang === 'ru' ? 'Держись! Всё будет хорошо! 💪' : 'Hang in there! Everything will be fine! 💪', emoji: '💪' },
       { text: lang === 'ru' ? 'Спасибо, что ты есть! ❤️' : 'Thank you for being there! ❤️', emoji: '❤️' },
+      { text: lang === 'ru' ? 'Вызов на кофе? ☕☺️' : 'Coffee call? ☕☺️', emoji: '☕' },
     ],
-    korean: [
-      { text: '안녕하세요! 👋 반갑습니다!', emoji: '🇰🇷' },
-      { text: '감사합니다! 🙏 고맙습니다!', emoji: '🙏' },
-      { text: '좋은 아침이에요! ☀️ 좋은 하루 되세요!', emoji: '☀️' },
-      { text: '건강하세요! 💪 잘 지내시나요?', emoji: '💪' },
-      { text: '사랑해요! ❤️ 보고 싶어요!', emoji: '❤️' },
-      { text: '축하해요! 🎉 생일 축하합니다!', emoji: '🎂' },
+    celebration: [
+      { text: lang === 'ru' ? 'С днём рождения! 🎂🎉 Желаю счастья и здоровья!' : 'Happy Birthday! 🎂🎉 Wishing you happiness and health!', emoji: '🎂' },
+      { text: lang === 'ru' ? 'С Новым Годом! 🎄🎁 Пусть этот год принесёт радость!' : 'Happy New Year! 🎄🎁 May this year bring joy!', emoji: '🎄' },
+      { text: lang === 'ru' ? 'Праздничков! 🥳 Наслаждайся!' : 'Happy Holidays! 🥳 Enjoy!', emoji: '🥳' },
+      { text: lang === 'ru' ? 'Успехов в новом году! 🚀💫' : 'Success in the new year! 🚀💫', emoji: '🚀' },
+      { text: lang === 'ru' ? 'С праздником! 🎉🎈 Пусть сбываются все мечты!' : 'Happy Holiday! 🎉🎈 May all dreams come true!', emoji: '🎈' },
+      { text: lang === 'ru' ? 'Здоровья, счастья, любви! 💖🍀' : 'Health, happiness, love! 💖🍀', emoji: '💖' },
     ]
   };
 
@@ -2288,6 +2051,7 @@ const pageSchema = {
         messageInput.value = template.text;
         messageInput.focus();
         updateCharCounter();
+        // Auto-open message details if closed
         const messageDetails = document.querySelector('.message-details');
         if (messageDetails && !messageDetails.open) {
           messageDetails.open = true;
@@ -2298,6 +2062,7 @@ const pageSchema = {
     });
   }
 
+  // Tab switching
   templateTabs.forEach(tab => {
     tab.addEventListener('click', () => {
       templateTabs.forEach(t => t.classList.remove('active'));
@@ -2307,5 +2072,159 @@ const pageSchema = {
     });
   });
 
+  // Initial render
   renderTemplates(activeCategory);
+
+  // ==================== QR CODE GENERATOR ====================
+  const qrCanvas = document.getElementById('viber-qr-canvas');
+  const qrActions = document.getElementById('viber-qr-actions');
+  const downloadQrBtn = document.getElementById('viber-download-qr');
+  const printQrBtn = document.getElementById('viber-print-qr');
+
+  let currentQRGenerated = false;
+
+  // Generate QR code for Viber link
+  function generateViberQR(phoneNumber) {
+    if (!phoneNumber || phoneNumber.length < 7) {
+      qrCanvas.innerHTML = '';
+      qrActions.style.display = 'none';
+      currentQRGenerated = false;
+      return;
+    }
+
+    // Use Viber web contact URL for QR (more universal)
+    const viberUrl = `https://www.viber.com/contact/?number=%2B${phoneNumber}`;
+    
+    if (typeof QRCode !== 'undefined') {
+      qrCanvas.innerHTML = '';
+      const theme = document.documentElement.getAttribute('data-theme');
+      const colorLight = (theme === 'light') ? '#f8fafc' : '#1a1a2e';
+      
+      new QRCode(qrCanvas, {
+        text: viberUrl,
+        width: 200,
+        height: 200,
+        colorDark: '#7360F2', // Viber brand purple
+        colorLight: colorLight,
+        correctLevel: QRCode.CorrectLevel.M,
+      });
+      
+      qrActions.style.display = 'flex';
+      currentQRGenerated = true;
+    } else {
+      qrCanvas.innerHTML = '<p style="text-align:center;color:var(--text-secondary);padding:1rem;">QR library loading...</p>';
+    }
+  }
+
+  // Update QR when phone number changes
+  phoneInput.addEventListener('input', () => {
+    const rawPhone = phoneInput.value.replace(/\D/g, '');
+    if (rawPhone.length >= 7) {
+      generateViberQR(rawPhone);
+    } else {
+      qrCanvas.innerHTML = '';
+      qrActions.style.display = 'none';
+      currentQRGenerated = false;
+    }
+  });
+
+  // Download QR as PNG
+  downloadQrBtn?.addEventListener('click', () => {
+    if (!currentQRGenerated) return;
+    
+    const canvas = qrCanvas.querySelector('canvas');
+    if (canvas) {
+      const link = document.createElement('a');
+      link.download = 'viber-qr-code.png';
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return;
+    }
+    
+    const img = qrCanvas.querySelector('img');
+    if (img && img.src) {
+      const link = document.createElement('a');
+      link.download = 'viber-qr-code.png';
+      link.href = img.src;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  });
+
+  // Print QR code
+  printQrBtn?.addEventListener('click', () => {
+    if (!currentQRGenerated) return;
+    
+    const printWindow = window.open('', '_blank');
+    const rawPhone = phoneInput.value.replace(/\D/g, '');
+    
+    printWindow.document.write(`
+      <!DOCTYPE html>
+      <html>
+        <head>
+          <title>Viber QR Code</title>
+          <style>
+            body { 
+              display: flex; 
+              flex-direction: column; 
+              align-items: center; 
+              justify-content: center; 
+              min-height: 100vh; 
+              margin: 0; 
+              padding: 20px; 
+              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+              background: #fff;
+            }
+            h2 { 
+              color: #7360F2; 
+              margin-bottom: 10px; 
+              font-size: 24px;
+            }
+            .phone { 
+              font-size: 18px; 
+              color: #333; 
+              margin-bottom: 20px;
+            }
+            .qr-wrapper { 
+              border: 2px solid #7360F2; 
+              padding: 20px; 
+              border-radius: 12px;
+              background: #fff;
+            }
+            .footer {
+              margin-top: 30px;
+              font-size: 14px;
+              color: #666;
+            }
+            @media print {
+              body { padding: 0; }
+              .no-print { display: none; }
+            }
+          </style>
+        </head>
+        <body>
+          <h2>📱 Viber</h2>
+          <p class="phone">+${rawPhone}</p>
+          <div class="qr-wrapper" id="print-qr"></div>
+          <p class="footer">Scan this QR code to start a chat on Viber</p>
+          <script src="https://cdn.jsdelivr.net/npm/easyqrcodejs@4.6.2/dist/easy.qrcode.min.js"><\/script>
+          <script>
+            new EasyQRCode(document.getElementById('print-qr'), {
+              text: 'https://www.viber.com/contact/?number=%2B${rawPhone}',
+              width: 256,
+              height: 256,
+              colorDark: '#7360F2',
+              colorLight: '#ffffff',
+              correctLevel: EasyQRCode.CorrectLevel.M,
+            });
+            window.onload = function() { window.print(); }
+          <\/script>
+        </body>
+      </html>
+    `);
+    printWindow.document.close();
+  });
 </script>

@@ -1,12 +1,12 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { useTranslations } from '../i18n/utils';
+import Layout from '../../layouts/Layout.astro';
+import { useTranslations } from '../../i18n/utils';
 import { getRelativeLocaleUrl, getAbsoluteLocaleUrl } from 'astro:i18n';
-import { languages, type Lang } from '../i18n/ui';
-import SiteHeader from './SiteHeader.astro';
-import Breadcrumbs from './Breadcrumbs.astro';
-import SEOHead from './SEOHead.astro';
-import { timezones } from '../data/timezones';
+import { languages, type Lang } from '../../i18n/ui';
+import SiteHeader from '../../components/SiteHeader.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import SEOHead from '../../components/SEOHead.astro';
+import { timezones } from '../../data/timezones';
 
 export interface Props {
   lang: Lang;
