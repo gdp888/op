@@ -4,6 +4,21 @@ All notable changes to opnchat.net, reverse-chronological (newest first).
 
 ---
 
+## 2026-12-22 — Repo cleanup + tool discoverability
+
+### Changed
+- **Repository structure** — 25 tool content components moved from `src/components/` into `src/tools/` grouped by category (messengers, links, whatsapp-tools, text, utilities); shared UI stays in `src/components/`
+- **Workspace tidying** — research dumps → `worklog/research/`, screenshots → `worklog/screenshots/`, session artifacts → `worklog/archive/`; `.env` untracked (`.env.example` added), duplicate `bun.lock` removed, `package-lock.json` re-synced
+
+### Added
+- **Hub + navigation: Color Picker and Text Composer** — both pages existed but were not linked anywhere; now cards on the hub, entries in the header menu and tool sidebar, 6 i18n keys × 7 locales
+- Root `README.md` with project overview, structure and workflow
+
+### Notes
+- Verified: 322 pages before/after, identical route list; production smoke test after deploy
+
+---
+
 ## 2026-08-23 — Pomodoro improvements + blog article + top banner removal
 
 ### Added
